@@ -150,6 +150,13 @@
             "answer": "<p>Perché l’idratazione non ne ha necessariamente bisogno.</p><p>Dentro Bounce non ci sono calorie travestite da wellness. È funzionale e trasparente.</p>"
           }
         },
+        "question_9FgaxR": {
+          "type": "question",
+          "settings": {
+            "title": "Perché non contiene dolcificanti?",
+            "answer": "<p>Perché non volevamo coprire il gusto dei sali con la dolcezza. Abbiamo scelto una formula neutra, così puoi aggiungere Bounce all’acqua o alla bevanda che preferisci senza ritrovarti con un altro gusto dolce nel bicchiere.</p>"
+          }
+        },
         "question_emBdNG": {
           "type": "question",
           "settings": {
@@ -170,6 +177,7 @@
         "question_WB4zAJ",
         "question_fdQBH9",
         "question_Ug96QW",
+        "question_9FgaxR",
         "question_emBdNG",
         "question_MawRQH"
       ],
