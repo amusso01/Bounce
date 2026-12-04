@@ -82,11 +82,11 @@
       "name": "t:names.utilities",
       "settings": {
         "section_width": "page-width",
-        "gap": 60,
+        "gap": 32,
         "background_color": "{{ settings.color_palette.foreground }}",
-        "divider_thickness": 3,
+        "divider_thickness": 0,
         "divider_color": "{{ settings.color_palette.foreground }}",
-        "padding-block-start": 42,
+        "padding-block-start": 0,
         "padding-block-end": 40
       }
     }
