@@ -386,7 +386,8 @@
       "email_placeholder": "hello@bouncesalts.com",
       "submit": "Avvisami al lancio",
       "back": "Torna al sito",
-      "note": "Niente spam. Solo aggiornamenti sul lancio.",
+      "consent_launch_html": "Avvisami via e-mail al lancio e inviami il <strong>codice sconto del 25%</strong>. Ho letto l’<a href=\"{{ privacy_url }}\" target=\"_blank\">informativa privacy</a>.",
+      "consent_marketing_html": "Voglio ricevere anche novità e offerte da Bounce. Poche email, niente spam. Posso disiscrivermi quando voglio.",
       "success_title": "Sei nella lista.",
       "success_text": "Ti avviseremo appena Bounce sarà disponibile."
     }

@@ -5,7 +5,8 @@
   the background and swaps the view in without a reload. Without JS, or after Shopify's bot
   challenge, the page reloads straight into it.
   No blocks: the layout is fixed by the design. Copy left blank in the settings falls back to the
-  storefront translations (bounce.newsletter.* in locales/*.json), so EN needs no editor work.
+  storefront translations (bounce.newsletter.* in locales/*.json), so EN and ES need no editor work.
+  Below the buttons, two required consent checkboxes; nobody can sign up without ticking both.
   Styles in src/scss/sections/_newsletter.scss.
 {%- endcomment -%}
 
@@ -22,6 +23,11 @@
   if success_title == blank
     assign success_title = 'bounce.newsletter.success_title' | t
   endif
+
+  # Settings → Policies → Privacy policy, for the link in the first checkbox's translation
+  assign privacy_url = shop.privacy_policy.url
+  # One required checkbox per key: setting consent_<key>, translation bounce.newsletter.consent_<key>_html
+  assign consent_keys = 'launch,marketing' | split: ','
 
   # Lets the merchant style the thank-you view in the Theme Editor
   assign preview_success = false
@@ -61,6 +67,8 @@
     </a>
   </div>
 {%- endcapture -%}
+
+{% render 'checkbox-styles' %}
 
 <div
   class="bounce-newsletter spacing-style"
@@ -167,12 +175,43 @@
             </a>
           </div>
 
-          <p
-            class="bounce-newsletter__note"
+          {%- comment -%}
+            Both must be ticked to sign up: the browser checks `required` before the submit event,
+            so newsletter.js only sees valid posts. No `name`, so nothing extra reaches Shopify.
+            Horizon's checkbox markup and styles, not its snippet: that one also prints the label
+            into data-label="", which the quotes of a link would break.
+          {%- endcomment -%}
+          <div
+            class="bounce-newsletter__consents"
             {% render 'bounce-fade-attributes', settings: section.settings, delay: 0.4 %}
           >
-            {{- 'bounce.newsletter.note' | t -}}
-          </p>
+            {%- for key in consent_keys -%}
+              {%- liquid
+                assign setting_id = 'consent_' | append: key
+                assign consent_label = section.settings[setting_id]
+                if consent_label == blank
+                  assign locale_key = 'bounce.newsletter.consent_' | append: key | append: '_html'
+                  assign consent_label = locale_key | t: privacy_url: privacy_url
+                endif
+                assign consent_id = form_id | append: '-consent-' | append: key
+              -%}
+              <div class="checkbox bounce-newsletter__consent">
+                <input
+                  type="checkbox"
+                  id="{{ consent_id }}"
+                  class="checkbox__input"
+                  required
+                >
+                <label
+                  class="checkbox__label"
+                  for="{{ consent_id }}"
+                >
+                  {{- 'icon-checkmark.svg' | inline_asset_content -}}
+                  <span class="checkbox__label-text">{{- consent_label -}}</span>
+                </label>
+              </div>
+            {%- endfor -%}
+          </div>
         {%- endunless -%}
       {%- endform -%}
 
@@ -205,7 +244,7 @@
       "type": "checkbox",
       "id": "fade_up",
       "label": "Fade up on scroll",
-      "info": "The title, the text, the field, then the buttons and note fade in one after another. The thank-you screen fades in the same way when it appears.",
+      "info": "The title, the text, the field, then the buttons and checkboxes fade in one after another. The thank-you screen fades in the same way when it appears.",
       "default": true
     },
     {
@@ -237,7 +276,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Leave the heading and text blank to use the storefront translations, so the English version follows on its own. The field, buttons and note always come from the translations: Online Store → Themes → Edit default theme content → Bounce."
+      "content": "Leave the heading and text blank to use the storefront translations, so the English and Spanish versions follow on their own. The field and buttons always come from the translations: Online Store → Themes → Edit default theme content → Bounce."
     },
     {
       "type": "text",
@@ -251,6 +290,24 @@
       "id": "back_link",
       "label": "Back to site link",
       "info": "Blank links to the home page."
+    },
+    {
+      "type": "header",
+      "content": "Checkboxes"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "consent_launch",
+      "label": "Checkbox 1"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "consent_marketing",
+      "label": "Checkbox 2"
+    },
+    {
+      "type": "paragraph",
+      "content": "Both must be ticked to sign up. Blank uses the storefront translations (IT, EN, ES), which link to Settings → Policies → Privacy policy. Text typed here replaces them in every language: translate it in Translate & Adapt."
     },
     {
       "type": "header",

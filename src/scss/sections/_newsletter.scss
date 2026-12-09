@@ -11,7 +11,8 @@ $formOffset: 50px; // text → label
 $labelGap: 4px; // label → field
 $fieldToButton: 24px; // field → Notify me
 $buttonGap: 8px; // Notify me → Back to site
-$noteGap: 10px; // Back to site → note
+$consentGap: 10px; // Back to site → checkboxes
+$consentItemGap: 8px; // checkbox → checkbox
 $messageGap: 16px; // error message → label
 $successButtonGap: 32px; // thank-you text → button
 
@@ -89,9 +90,50 @@ $successButtonGap: 32px; // thank-you text → button
 	width: 100%;
 }
 
-.bounce-newsletter__note {
+// Two required consent checkboxes under the buttons. Markup and colours are Horizon's checkbox
+// (snippets/checkbox-styles.liquid, tokens --checkbox-*), set here for several lines of rich text.
+.bounce-newsletter__consents {
+	display: flex;
+	flex-direction: column;
+	gap: $consentItemGap;
+	margin-top: $consentGap;
+	text-align: start;
+}
+
+.bounce-newsletter__consent {
 	@include form-note;
-	margin-top: $noteGap;
+	align-items: flex-start;
+
+	// Horizon sets the label on a line as tall as the box; the text keeps the note's line
+	.checkbox__label {
+		align-items: flex-start;
+		line-height: inherit;
+	}
+
+	// Box centred on the first line of text
+	.icon-checkmark {
+		margin-block-start: calc((1lh - var(--checkbox-size)) / 2);
+	}
+
+	// Horizon truncates the label to one line
+	.checkbox__label-text {
+		white-space: normal;
+		overflow: visible;
+	}
+
+	strong,
+	b {
+		font-weight: 700;
+	}
+
+	// base.css only underlines links inside <p>; same look and hover here
+	a {
+		text-decoration-color: currentcolor;
+
+		&:hover {
+			color: rgb(var(--color-foreground-rgb) / 0.7);
+		}
+	}
 }
 
 // Shopify's error, between the intro and the field
